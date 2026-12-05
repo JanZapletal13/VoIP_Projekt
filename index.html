@@ -518,7 +518,7 @@
           </tr>
           <tr>
             <td>TLS trunk handshake</td>
-            <td>Při navazování TLS spojení na trunku dochází k selhání handshaku (alert 70 / nesoulad vyjednávání TLS parametrů).</td>
+            <td>Při navazování TLS spojení na trunku dochází k selhání handshaku (OpenSSL chyba <code>wrong version number</code> / alert 70).</td>
             <td>Zdokumentováno v sekci 4.3 včetně diagnostiky <code>transport-tls</code> a zachycených paketů.</td>
           </tr>
         </tbody>
@@ -594,7 +594,7 @@ Transport:  transport-tls             tls      0      0  0.0.0.0:5061
   verify_client : No
   verify_server : No</pre>
       <p>
-        <strong>Zjištění z testování:</strong> Transport <code>transport-tls</code> je v Asterisku 20.6.0 korektně registrován a naslouchá na portu <code>5061</code> s nastavenou metodou <code>tlsv1_2</code> a namountovanými certifikáty z <code>./certs</code>. Při spuštění end-to-end hovoru přes TLS (<code>172.20.0.10:5061</code>) však spojení selže ještě před odesláním SIP <code>INVITE</code> (<code>Unable to send TLS message</code> / <code>SSL_ERROR_WANT_READ</code>, TLS alert 70 při vyjednávání handshaku na trunku). Oproti tomu přímý TLS test klient &rarr; Kamailio proběhne úspěšně a vrací <code>SIP/2.0 200 OK</code>.
+<strong>Zjištění z testování:</strong> Transport <code>transport-tls</code> je v Asterisku 20.6.0 korektně registrován a naslouchá na portu <code>5061</code> s nastavenou metodou <code>tlsv1_2</code> a namountovanými certifikáty z <code>./certs</code>. Při spuštění end-to-end hovoru přes TLS (<code>172.20.0.10:5061</code>) však spojení selže ještě před odesláním SIP <code>INVITE</code> (<code>Unable to send TLS message</code> / <code>SSL_ERROR_WANT_READ</code>, v logu Asterisku zobrazeno jako <code>SSL routines::wrong version number</code> a TLS alert 70). Oproti tomu přímý TLS test klient → Kamailio proběhne úspěšně a vrací <code>SIP/2.0 200 OK</code>.
       </p>
 
       <div class="note" id="video">
