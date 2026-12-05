@@ -615,7 +615,7 @@ Transport:  transport-tls             tls      0      0  0.0.0.0:5061
         <div class="card">
           <h3>Jan Zapletal (ZAP0127)</h3>
           <p>
-            <em>Z hlediska konfigurace Kamailia bylo největším poučením, že proxy řeší transport zvlášť pro klienta a zvlášť pro trunk. Díky proměnné TRUNK_PROTO jsme mohli měnit protokol trunku bez zásahu do klienta a porovnat UDP a TCP za stejných podmínek. Rozdíl byl v jednom běhu jen v jednotkách milisekund (tabulka 4.2), takže ho beru jako orientační. U TLS trunku jsme našli dvě po sobě jdoucí chyby: Asterisk nejdřív vyjednával TLS 1.0, což opravilo method=tlsv1_2, a potom Kamailio odmítalo správně vyjednaný cipher, přestože openssl z jeho kontejneru handshake dokončil. Příčinu jsme nenašli.</em>
+            <em>Z hlediska konfigurace Kamailia bylo největším poučením, že proxy řeší transport zvlášť pro klienta a zvlášť pro trunk. Díky proměnné TRUNK_PROTO jsme mohli měnit protokol trunku bez zásahu do klienta a porovnat UDP a TCP za stejných podmínek. Rozdíl byl v jednom běhu jen v jednotkách milisekund (tabulka 4.1), takže ho beru jako orientační. U TLS trunku jsme našli dvě po sobě jdoucí chyby: Asterisk nejdřív vyjednával TLS 1.0, což opravilo method=tlsv1_2, a potom Kamailio odmítalo správně vyjednaný cipher, přestože openssl z jeho kontejneru handshake dokončil. Příčinu jsme nenašli.</em>
           </p>
         </div>
       </div>
